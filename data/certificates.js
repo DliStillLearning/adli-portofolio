@@ -49,10 +49,10 @@ window.portfolioCertificates = [
   },
   {
     id: "certificate-07",
-    title: "LSP/BNSP",
-    issuer: "Sedang diproses",
-    date: "",
-    status: "progress",
-    file: ""
+    title: "LSP / BNSP",
+    issuer: "Kompeten: Pemrogram Junior (Junior Coder), Software Development",
+    date: "20/11/2026",
+    status: "owned",
+    file: "assets/documents/certificates/lsp-bnsp-junior-coder.pdf"
   }
 ];

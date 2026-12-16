@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfolio Muhamad Adli Irawan — proyek web, aplikasi desktop, mobile, dan game interaktif.">
-  <meta name="theme-color" content="#26392d">
+  <meta name="theme-color" content="#ffffff">
   <title>Adli Irawan — Developer Portfolio</title>
 
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
@@ -14,15 +14,10 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
   <!-- Design system -->
-  <link rel="stylesheet" href="/css/reset.css">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/layout.css">
-  <link rel="stylesheet" href="/css/components.css">
-  <link rel="stylesheet" href="/css/sections.css">
-  <link rel="stylesheet" href="/css/responsive.css">
-  <link rel="stylesheet" href="/css/timeline-home.css">
-  <link rel="stylesheet" href="/css/polish.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/css/site.css">
 
   <!-- Data dan interaksi -->
   <script src="/data/projects.js" defer></script>
@@ -32,118 +27,72 @@
   <script src="/js/utils.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <script src="/js/homepage.js" defer></script>
+  <script src="/js/menu.js" defer></script>
+  <script src="/js/motion.js" defer></script>
   <script src="/js/project-gallery.js" defer></script>
 </head>
 
 <body>
   <a class="skip-link" href="#main">Lewati ke konten</a>
 
-  <header class="site-header" id="top">
-    <div class="container nav-wrap">
-      <a class="wordmark" href="#home" aria-label="Adli, ke beranda">
-        Adli Irawan <span>.</span>
-      </a>
-
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-        aria-label="Buka navigasi">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
-        <a class="nav-link is-active" href="#home">Beranda</a>
-        <a class="nav-link" href="#about">Tentang</a>
-        <a class="nav-link" href="#journey">Perjalanan</a>
-        <a class="nav-link" href="#projects">Proyek</a>
-        <a class="nav-link" href="#skills">Keahlian</a>
-        <a class="nav-link" href="#certificates">Sertifikat</a>
-        <a class="nav-link" href="#contact">Kontak</a>
-      </nav>
-    </div>
+  <header class="topbar">
+    <a class="wordmark" href="#home">Adli Irawan<span>.</span></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
   </header>
 
+  <nav class="drawer" id="drawer" aria-label="Navigasi utama">
+    <a class="drawer-link" href="#home">Beranda</a>
+    <a class="drawer-link" href="#about">Tentang</a>
+    <a class="drawer-link" href="#journey">Perjalanan</a>
+    <a class="drawer-link" href="#projects">Proyek</a>
+    <a class="drawer-link" href="#skills">Keahlian</a>
+    <a class="drawer-link" href="#certificates">Sertifikat</a>
+    <a class="drawer-link" href="#contact">Kontak</a>
+    <p>Arahkan kursor untuk mengintip, klik untuk membuka.</p>
+  </nav>
+
+  <div class="page">
   <main id="main">
 
     <!-- HOME -->
-    <section class="timeline-section hero-section" id="home" data-timeline-section>
-      <div class="container timeline-shell">
-        <span class="timeline-rail" aria-hidden="true"></span>
-        <span class="timeline-node" aria-hidden="true"></span>
-
-        <div class="timeline-content hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">
-              <span class="eyebrow-line"></span>
-              PORTFOLIO · STUDENT DEVELOPER
-            </p>
-
-            <p class="hero-kicker">WEB · SOFTWARE · INTERACTIVE EXPERIENCES</p>
-
-            <h1>Membangun hal<br>yang <em>berguna.</em></h1>
-
-            <p class="hero-intro">
-              Saya Muhamad Adli Irawan, siswa Rekayasa Perangkat Lunak
-              yang senang mengubah ide menjadi aplikasi, eksperimen,
-              dan pengalaman digital melalui kode.
-            </p>
-
-            <div class="hero-actions">
-              <a class="button button-primary" href="#projects">
-                Jelajahi proyek <span aria-hidden="true">↘</span>
-              </a>
-              <a class="text-link" href="#contact">
-                Terhubung dengan saya <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-
-            <div class="hero-meta">
-              <span><span class="status-dot"></span> Terus belajar, terus membangun</span>
-              <span>SMK Negeri 1 Cibinong · RPL</span>
-            </div>
+    <section class="timeline-section hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Muhamad <br>Adli Irawan</h1>
+          <p class="hero-role">Full stack developer</p>
+          <p class="hero-intro">Siswa Rekayasa Perangkat Lunak di SMK Negeri 1 Cibinong. Saya membangun aplikasi web, desktop, mobile, dan game, dari antarmuka sampai basis data.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Lihat proyek</a>
+            <a class="button" href="#contact">Hubungi saya</a>
           </div>
-
-          <aside class="hero-portrait" aria-label="Foto profil">
-            <div class="portrait-frame">
-              <img
-                src="/assets/images/profile.jpg"
-                alt="Foto profil Adli"
-                class="profile-photo"
-                onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-
-              <div class="portrait-placeholder" hidden aria-hidden="true">
-                <small>STUDENT DEVELOPER</small>
-              </div>
-            </div>
-
-            <div class="portrait-caption">
-              <span>01 / PROFILE</span>
-              <span>Curiosity into code.</span>
-            </div>
-          </aside>
         </div>
+
+        <figure class="portrait-wrap">
+          <button class="portrait" type="button" aria-pressed="false" aria-label="Lihat wajah santai Adli">
+            <img class="formal" src="/assets/images/profile.jpg" alt="Foto formal Adli">
+            <canvas class="face-layer" width="900" height="1200" aria-hidden="true"></canvas>
+          </button>
+          <figcaption><span class="hint-hover">Lewatkan kursor di wajah saya.</span><span class="hint-tap">Usap wajah saya ke samping.</span></figcaption>
+        </figure>
       </div>
+
+      <dl class="container stats">
+        <div><dt>Proyek dibangun</dt><dd data-count="6">6</dd></div>
+        <div><dt>Sertifikat</dt><dd data-count="7">7</dd></div>
+        <div><dt>Platform: web, desktop, mobile, game</dt><dd data-count="4">4</dd></div>
+        <div><dt>Kompeten BNSP</dt><dd>Junior Coder</dd></div>
+      </dl>
     </section>
 
     <!-- ABOUT -->
     <section class="timeline-section" id="about" data-timeline-section>
       <div class="container timeline-shell">
-        <span class="timeline-rail" aria-hidden="true"></span>
-        <span class="timeline-node" aria-hidden="true"></span>
 
         <div class="timeline-content section-content about-section">
-          <div class="section-index">
-            <span>01</span>
-            <span class="eyebrow">A LITTLE ABOUT ME</span>
-          </div>
 
           <div class="section-body split-body">
             <div>
-              <h2>Belajar lewat<br><em>proses nyata.</em></h2>
+              <h2>Belajar lewat <br><em>proses nyata.</em></h2>
             </div>
 
             <div class="prose-block">
@@ -192,18 +141,12 @@
     <!-- JOURNEY -->
     <section class="timeline-section" id="journey" data-timeline-section>
       <div class="container timeline-shell">
-        <span class="timeline-rail" aria-hidden="true"></span>
-        <span class="timeline-node" aria-hidden="true"></span>
 
         <div class="timeline-content section-content">
-          <div class="section-index">
-            <span>02</span>
-            <span class="eyebrow">MY JOURNEY</span>
-          </div>
 
           <div class="section-body">
             <div class="section-heading-inline">
-              <h2>Perjalanan<br><em>belajar &amp; membuat.</em></h2>
+              <h2>Perjalanan <br><em>belajar &amp; membuat.</em></h2>
               <p class="section-summary">
                 Setiap tahap menjadi bagian dari perjalanan membangun,
                 menguji, dan memperdalam pemahaman teknologi melalui praktik.
@@ -267,20 +210,13 @@
     <!-- PROJECTS -->
     <section class="timeline-section projects-showcase" id="projects" data-timeline-section>
       <div class="container timeline-shell">
-        <span class="timeline-rail" aria-hidden="true"></span>
-        <span class="timeline-node" aria-hidden="true"></span>
 
         <div class="timeline-content section-content">
-          <div class="section-index">
-            <span>03</span>
-            <span class="eyebrow">SELECTED WORK</span>
-          </div>
 
           <div class="section-body">
             <div class="section-heading-inline projects-heading">
               <div>
-                <p class="projects-overline">DIBANGUN DENGAN RASA INGIN TAHU</p>
-                <h2>Ide yang jadi<br><em>sesuatu nyata.</em></h2>
+                <h2>Ide yang jadi <br><em>sesuatu nyata.</em></h2>
               </div>
 
               <p class="section-summary">
@@ -342,9 +278,7 @@
                     alt="Tampilan dashboard BK Digital dengan statistik dan daftar aktivitas"
                     loading="lazy">
 
-                  <span class="showcase-index">01 / WEB APP</span>
-                  
-                </div>
+                  </div>
 
                 <div class="showcase-copy">
                   <div class="showcase-title-row">
@@ -376,9 +310,7 @@
                     alt="Tampilan tampilan awal Roomify saat menjalankan aplikasi"
                     loading="lazy">
 
-                  <span class="showcase-index">02 / DESKTOP</span>
-                  
-                </div>
+                  </div>
 
                 <div class="showcase-copy">
                   <div class="showcase-title-row">
@@ -409,9 +341,7 @@
                     alt="Tampilan berkas kasus dan petunjuk dari game Silent Evidence"
                     loading="lazy">
 
-                  <span class="showcase-index">03 / BROWSER GAME</span>
-                  
-                </div>
+                  </div>
 
                 <div class="showcase-copy">
                   <div class="showcase-title-row">
@@ -438,12 +368,10 @@
                 <div class="showcase-media">
                   <img
                     src="/assets/images/projects/the-last-descent.png"
-                    alt="Tampilan hutan dan pegunungan untuk konsep game The Last Descent"
+                    alt="Tampilan hutan dan pegunungan untuk game The Last Descent"
                     loading="lazy">
 
-                  <span class="showcase-index">04 / BROWSER GAME</span>
-                  
-                </div>
+                  </div>
 
                 <div class="showcase-copy">
                   <div class="showcase-title-row">
@@ -473,9 +401,7 @@
                     alt="Tampilan dashboard eraport dengan data dan nilai siswa"
                     loading="lazy">
 
-                  <span class="showcase-index">05 / WEB APP</span>
-                  
-                </div>
+                  </div>
 
                 <div class="showcase-copy">
                   <div class="showcase-title-row">
@@ -505,9 +431,7 @@
                     alt="Tampilan aplikasi yang memberitahu cabang kantor Google"
                     loading="lazy">
 
-                  <span class="showcase-index">06 / MOBILE APP</span>
-                  
-                </div>
+                  </div>
 
                 <div class="showcase-copy">
                   <div class="showcase-title-row">
@@ -536,18 +460,12 @@
     <!-- SKILLS -->
     <section class="timeline-section" id="skills" data-timeline-section>
       <div class="container timeline-shell">
-        <span class="timeline-rail" aria-hidden="true"></span>
-        <span class="timeline-node" aria-hidden="true"></span>
 
         <div class="timeline-content section-content">
-          <div class="section-index">
-            <span>04</span>
-            <span class="eyebrow">CURRENT TOOLKIT</span>
-          </div>
 
           <div class="section-body split-body skills-content">
             <div>
-              <h2>Teknologi yang<br><em>saya gunakan.</em></h2>
+              <h2>Teknologi yang <br><em>saya gunakan.</em></h2>
               <p class="section-summary skills-summary">
                 Daftar ini mencakup teknologi yang pernah saya gunakan dalam
                 proyek, coba secara mandiri, atau pelajari lebih lanjut.
@@ -558,141 +476,126 @@
 
             <div class="skills-grid">
 
-              <!-- 01. WEB DEVELOPMENT -->
+              <!-- 01. Web -->
               <div class="skill-group">
-                <span class="skill-group-label">01 / WEB DEVELOPMENT</span>
+                <span class="skill-group-label">Web</span>
                 <div class="skill-cloud">
                   <span class="skill-chip">
                     <i class="devicon-html5-plain" aria-hidden="true"></i>
                     HTML5
-                    <small class="skill-level skill-level--used">Proyek</small>
                   </span>
                   <span class="skill-chip">
                     <i class="devicon-css3-plain" aria-hidden="true"></i>
                     CSS3
-                    <small class="skill-level skill-level--used">Proyek</small>
                   </span>
                   <span class="skill-chip">
                     <i class="devicon-javascript-plain" aria-hidden="true"></i>
                     JavaScript
-                    <small class="skill-level skill-level--used">Proyek</small>
                   </span>
                   <span class="skill-chip">
                     <i class="devicon-php-plain" aria-hidden="true"></i>
                     PHP
-                    <small class="skill-level skill-level--used">Proyek</small>
                   </span>
                   <span class="skill-chip">
                     <i class="devicon-laravel-original" aria-hidden="true"></i>
                     Laravel
-                    <small class="skill-level skill-level--used">Proyek</small>
                   </span>
                 </div>
               </div>
 
               <!-- 02. DATABASE -->
               <div class="skill-group">
-                <span class="skill-group-label">02 / DATABASE</span>
+                <span class="skill-group-label">Database</span>
                 <div class="skill-cloud">
                   <span class="skill-chip">
                     <i class="devicon-mysql-original" aria-hidden="true"></i>
                     MySQL
-                    <small class="skill-level skill-level--used">Proyek</small>
                   </span>
                   <span class="skill-chip">
                     <i class="devicon-microsoftsqlserver-plain" aria-hidden="true"></i>
                     SQL Server
-                    <small class="skill-level skill-level--used">Proyek</small>
                   </span>
                 </div>
               </div>
 
               <!-- 03. DESKTOP SOFTWARE -->
               <div class="skill-group">
-                <span class="skill-group-label">03 / DESKTOP DEVELOPMENT</span>
+                <span class="skill-group-label">Desktop</span>
                 <div class="skill-cloud">
                   <span class="skill-chip">
                     <i class="devicon-csharp-plain" aria-hidden="true"></i>
                     C#
-                    <small class="skill-level skill-level--used">Proyek</small>
+                  </span>
+                  <span class="skill-chip">
+                    <i class="devicon-java-plain" aria-hidden="true"></i>
+                    Java
                   </span>
                   <span class="skill-chip skill-chip--text">
                     Windows Forms
-                    <small class="skill-level skill-level--used">Proyek</small>
                   </span>
                   <span class="skill-chip skill-chip--text">
                     Guna UI2
-                    <small class="skill-level skill-level--used">Proyek</small>
                   </span>
                 </div>
               </div>
 
               <!-- 04. MOBILE -->
               <div class="skill-group">
-                <span class="skill-group-label">04 / MOBILE DEVELOPMENT</span>
+                <span class="skill-group-label">Mobile</span>
                 <div class="skill-cloud">
                   <span class="skill-chip">
                     <i class="devicon-flutter-plain" aria-hidden="true"></i>
                     Flutter
-                    <small class="skill-level skill-level--used">Proyek</small>
                   </span>
                   <span class="skill-chip">
                     <i class="devicon-dart-plain" aria-hidden="true"></i>
                     Dart
-                    <small class="skill-level skill-level--used">Proyek</small>
                   </span>
                 </div>
               </div>
 
               <!-- 05. DESIGN & DIAGRAM -->
               <div class="skill-group">
-                <span class="skill-group-label">05 / DESIGN &amp; DIAGRAM</span>
+                <span class="skill-group-label">Desain dan diagram</span>
                 <div class="skill-cloud">
                   <span class="skill-chip">
                     <i class="devicon-figma-plain" aria-hidden="true"></i>
                     Figma
-                    <small class="skill-level skill-level--explore">Eksplorasi</small>
                   </span>
                   <span class="skill-chip skill-chip--text">
                     draw.io
-                    <small class="skill-level skill-level--explore">Proyek</small>
                   </span>
                 </div>
               </div>
 
               <!-- 06. GAME DEVELOPMENT -->
               <div class="skill-group">
-                <span class="skill-group-label">06 / GAME DEVELOPMENT</span>
+                <span class="skill-group-label">Game</span>
                 <div class="skill-cloud">
                   <span class="skill-chip skill-chip--text">
                     GDevelop
-                    <small class="skill-level skill-level--explore">Eksplorasi</small>
                   </span>
                   <span class="skill-chip skill-chip--text">
                     Game Design
-                    <small class="skill-level skill-level--used">Proyek</small>
                   </span>
                 </div>
               </div>
 
               <!-- 07. TOOLS & VERSION CONTROL -->
               <div class="skill-group">
-                <span class="skill-group-label">07 / TOOLS &amp; VERSION CONTROL</span>
+                <span class="skill-group-label">Tools dan version control</span>
                 <div class="skill-cloud">
                   <span class="skill-chip">
                     <i class="devicon-git-plain" aria-hidden="true"></i>
                     Git
-                    <small class="skill-level skill-level--tried">Pernah dicoba</small>
                   </span>
                   <span class="skill-chip">
                     <i class="devicon-github-original" aria-hidden="true"></i>
                     GitHub
-                    <small class="skill-level skill-level--used">Proyek</small>
                   </span>
                   <span class="skill-chip">
                     <i class="devicon-django-plain" aria-hidden="true"></i>
                     Django
-                    <small class="skill-level skill-level--tried">Proyek</small>
                   </span>
                 </div>
               </div>
@@ -705,22 +608,15 @@
     <!-- CERTIFICATES -->
     <section class="timeline-section certificates-section" id="certificates" data-timeline-section>
       <div class="container timeline-shell">
-        <span class="timeline-rail" aria-hidden="true"></span>
-        <span class="timeline-node" aria-hidden="true"></span>
 
         <div class="timeline-content section-content">
-          <div class="section-index">
-            <span>05</span>
-            <span class="eyebrow">CERTIFICATES &amp; LEARNING</span>
-          </div>
 
           <div class="section-body">
             <div class="section-heading-inline">
-              <h2>Jejak<br><em>pembelajaran.</em></h2>
+              <h2>Jejak <br><em>pembelajaran.</em></h2>
               <p class="section-summary">
-                Enam sertifikat sudah dimiliki dan satu lainnya masih dalam
-                proses. Sertifikat yang filenya tersedia dapat dibuka
-                melalui pratinjau dokumen.
+                Tujuh sertifikat, termasuk kompetensi Junior Coder dari
+                LSP/BNSP. Klik kartu untuk melihat dokumennya.
               </p>
             </div>
 
@@ -733,18 +629,12 @@
     <!-- CONTACT -->
     <section class="timeline-section contact-section" id="contact" data-timeline-section>
       <div class="container timeline-shell">
-        <span class="timeline-rail" aria-hidden="true"></span>
-        <span class="timeline-node" aria-hidden="true"></span>
 
         <div class="timeline-content section-content">
-          <div class="section-index">
-            <span>06</span>
-            <span class="eyebrow">LET'S CONNECT</span>
-          </div>
 
           <div class="section-body contact-layout-new">
             <div>
-              <h2>Mari terhubung<br><em>dan bertukar ide.</em></h2>
+              <h2>Mari terhubung <br><em>dan bertukar ide.</em></h2>
               <p class="contact-intro">
                 Punya ide, ingin berdiskusi tentang proyek, atau sekadar
                 menyapa? Pilih kanal yang tersedia di bawah.
@@ -845,6 +735,8 @@
       <span class="footer-year">© <span data-current-year>2026</span> Adli</span>
     </div>
   </footer>
+
+  </div>
 
   <!-- CERTIFICATE PDF MODAL -->
   <dialog class="certificate-modal" id="certificate-modal" aria-labelledby="modal-title">

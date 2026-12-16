@@ -32,7 +32,7 @@ window.portfolioProjects = [
     title: "The Last Descent",
     category: "game",
     description:
-      "Konsep game petualangan 2D tentang perjalanan Raka, dengan eksplorasi lingkungan, jurnal cerita, dan misteri keluarga yang terinspirasi budaya Nusantara.",
+      "Game petualangan 2D tentang perjalanan Raka, dengan eksplorasi lingkungan, jurnal cerita, dan misteri keluarga yang terinspirasi budaya Nusantara.",
     tags: ["HTML5", "CSS3", "JavaScript"],
     status: "Selesai",
     image: "/assets/images/projects/the-last-descent.png",
