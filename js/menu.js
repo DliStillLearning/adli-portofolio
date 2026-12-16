@@ -70,95 +70,79 @@ document.addEventListener("DOMContentLoaded", () => {
     last = y;
   }, { passive: true });
 
-  /* Foto: kursor atau jari yang lewat di wajah membuka wajah santai.
-     eyes = titik tengah kedua mata, dist = jarak mata, angle = kemiringan kepala.
-     Kalau foto diganti, cukup ubah angka ini. */
+  /* Foto: kursor atau jari yang lewat membuka foto santai, memenuhi seluruh bingkai.
+     Foto santai-*.jpg sudah dipotong 900x1200, jadi tinggal ditumpuk. */
   const portrait = document.querySelector(".portrait");
   const canvas = portrait.querySelector(".face-layer");
   const ctx = canvas.getContext("2d");
   const W = canvas.width, H = canvas.height;
-  const target = { x: 453, y: 306, dist: 163 };          // foto formal
-  const photos = [
-    { src: "/assets/images/santai-1.jpg", x: 565, y: 580, dist: 292, angle: 0.218 },
-    { src: "/assets/images/santai-2.jpg", x: 618, y: 492, dist: 284, angle: 0.014 }
-  ];
   const makeCanvas = () => Object.assign(document.createElement("canvas"), { width: W, height: H });
-
-  // Siapkan lapisan wajah: foto santai disejajarkan, lalu dipotong oval lembut.
-  const faces = photos.map(p => {
-    const layer = makeCanvas(), img = new Image();
-    img.onload = () => {
-      const c = layer.getContext("2d");
-      c.translate(target.x, target.y);
-      c.rotate(-p.angle);
-      c.scale(target.dist / p.dist, target.dist / p.dist);
-      c.drawImage(img, -p.x, -p.y);
-      c.setTransform(1, 0, 0, 1, 0, 0);
-      c.globalCompositeOperation = "destination-in";
-      c.translate(453, 370);
-      c.scale(1, 1.32);
-      const g = c.createRadialGradient(0, 0, 140, 0, 0, 200);
-      g.addColorStop(0, "#000");
-      g.addColorStop(1, "transparent");
-      c.fillStyle = g;
-      c.fillRect(-W, -H, W * 2, H * 2);
-    };
-    img.src = p.src;
-    return layer;
-  });
+  const faces = [1, 2, 3].map(n => Object.assign(new Image(), { src: `/assets/images/santai-${n}.jpg` }));
 
   const mask = makeCanvas(), m = mask.getContext("2d");
-  let dots = [], prev = null, index = 0, locked = false, frame = 0;
-  const LIFE = 1100, R = 135;
+  let prev = null, index = 0, locked = false, fading = false, used = false, timer = 0, frame = 0;
+  let R = 230;              // di layar sentuh kuasnya lebih besar
 
-  function draw(now) {
-    dots = dots.filter(d => now - d.t < LIFE);
+  // Area yang sudah diusap tetap terbuka sampai kursor/jari pergi, lalu memudar.
+  function draw() {
+    frame = 0;
+    if (fading) {
+      m.globalCompositeOperation = "destination-out";
+      m.fillStyle = "rgba(0,0,0,.07)";
+      m.fillRect(0, 0, W, H);
+      m.globalCompositeOperation = "source-over";
+    }
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = "source-over";
     if (locked) {
-      ctx.drawImage(faces[index], 0, 0);
-    } else if (dots.length) {
-      m.clearRect(0, 0, W, H);
-      dots.forEach(d => {
-        const life = 1 - Math.max(0, now - d.t) / LIFE;
-        const r = R * (0.55 + 0.45 * life);
-        const g = m.createRadialGradient(d.x, d.y, r * 0.55, d.x, d.y, r);
-        g.addColorStop(0, `rgba(0,0,0,${Math.min(1, life * 2)})`);
-        g.addColorStop(1, "transparent");
-        m.fillStyle = g;
-        m.fillRect(d.x - r, d.y - r, r * 2, r * 2);
-      });
+      ctx.drawImage(faces[index], 0, 0, W, H);
+    } else if (used) {
       ctx.drawImage(mask, 0, 0);
       ctx.globalCompositeOperation = "source-in";
-      ctx.drawImage(faces[index], 0, 0);
+      ctx.drawImage(faces[index], 0, 0, W, H);
     }
-    frame = dots.length && !locked ? requestAnimationFrame(draw) : 0;
+    if (fading && --fading === 0) {
+      m.clearRect(0, 0, W, H);
+      ctx.clearRect(0, 0, W, H);
+      used = false;
+      index = (index + 1) % faces.length;   // giliran foto berikutnya
+    } else if (fading) render();
   }
-  const render = () => { if (!frame) frame = requestAnimationFrame(draw); };
+  function render() { if (!frame) frame = requestAnimationFrame(draw); }
+
+  function stamp(x, y) {
+    const g = m.createRadialGradient(x, y, R * 0.6, x, y, R);
+    g.addColorStop(0, "#000");
+    g.addColorStop(1, "transparent");
+    m.fillStyle = g;
+    m.fillRect(x - R, y - R, R * 2, R * 2);
+  }
 
   function trace(e) {
+    clearTimeout(timer);
+    fading = false;
+    used = true;
+    R = e.pointerType === "touch" ? 420 : 230;
     const box = canvas.getBoundingClientRect();
     const x = (e.clientX - box.left) * W / box.width;
     const y = (e.clientY - box.top) * H / box.height;
-    const t = performance.now();
     const from = prev || { x, y };
-    const steps = Math.max(1, Math.ceil(Math.hypot(x - from.x, y - from.y) / 40));
-    for (let i = 1; i <= steps; i++) {
-      dots.push({ x: from.x + (x - from.x) * i / steps, y: from.y + (y - from.y) * i / steps, t });
-    }
+    const steps = Math.max(1, Math.ceil(Math.hypot(x - from.x, y - from.y) / 50));
+    for (let i = 1; i <= steps; i++) stamp(from.x + (x - from.x) * i / steps, from.y + (y - from.y) * i / steps);
     prev = { x, y };
     render();
   }
-  const lift = () => { prev = null; };
+  function release(delay) {
+    prev = null;
+    clearTimeout(timer);
+    if (used) timer = setTimeout(() => { fading = 60; render(); }, delay);
+  }
 
   portrait.addEventListener("pointermove", trace);
   portrait.addEventListener("pointerdown", trace);
-  portrait.addEventListener("pointerup", lift);
-  portrait.addEventListener("pointercancel", lift);
-  portrait.addEventListener("pointerleave", () => {
-    lift();
-    setTimeout(() => { if (!dots.length && !locked) index = (index + 1) % faces.length; }, LIFE + 100);
-  });
+  portrait.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") release(1500); });
+  portrait.addEventListener("pointercancel", () => release(1500));
+  portrait.addEventListener("pointerleave", e => release(e.pointerType === "mouse" ? 300 : 1500));
   // Keyboard (Enter/Spasi): tampilkan atau sembunyikan wajah santai penuh.
   portrait.addEventListener("click", e => {
     if (e.detail !== 0) return;
