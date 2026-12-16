@@ -50,7 +50,7 @@ h3{font-size:1.45rem;font-weight:650;letter-spacing:-.01em}
 .button:hover{background:var(--white);color:#000}
 .button-primary{background:var(--green);border-color:var(--green);color:#000}
 .portrait{display:block;position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:999px 999px 14px 14px;background:#fff;transition:box-shadow .3s}
-.portrait{touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.portrait{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .portrait img,.face-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
 .portrait:hover,.portrait:focus-visible{box-shadow:12px 12px 0 var(--green)}
 .portrait-wrap{max-width:420px;width:100%;justify-self:end}
@@ -249,21 +249,25 @@ body,.page{background:#fff;color:#000}
 .showcase-card{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .showcase-card:hover,.showcase-card:focus-within{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)}
 .button{translate:var(--mx,0) var(--my,0)}
-.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px;border:2px solid var(--green);border-radius:50%;pointer-events:none;z-index:70;transition:width .2s,height .2s,margin .2s}
-.cursor.big{width:64px;height:64px;margin:-32px}
-@media (hover:none){.cursor{display:none}}
 @media (max-width:600px){.strip li{font-size:1rem;padding:10px 16px}}
 @media (prefers-reduced-motion:reduce){.strip{overflow-x:auto}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.anim h2{opacity:1;transform:none}.cursor{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.anim h2{opacity:1;transform:none}}
 .contact-section h2{font-size:clamp(2.3rem,4.6vw,3.8rem)}
 
 /* Sudut tegas: maksimal 12px, garis lebih tebal */
 .menu-button,.button,.project-filter,.skill-chip,.tech-chip,.certificate-card-preview{border-radius:8px}
 .showcase-card,.certificate-card,.contact-link,.certificate-modal,.project-screenshots img{border-radius:10px}
 .portrait,.menu-open .page{border-radius:12px}
-.cursor{border-radius:8px}
 .journey-dot{border-radius:2px}
 .project-filter,.skill-chip,.contact-link{border-width:2px}
 .project-filter{border-color:#000}
 .button{border-width:2px}
 .journey-list{border-top-width:3px}
+
+/* Kursor buatan */
+.strip{cursor:grab;user-select:none;-webkit-user-select:none}
+html.has-cursor,html.has-cursor *,html.has-cursor ::backdrop{cursor:none!important}
+.pointer{position:fixed;inset:auto;left:0;top:0;margin:0;padding:0;border:0;background:none;overflow:visible;width:26px;height:30px;pointer-events:none;z-index:9999;display:none}
+.pointer.on{display:block}
+.pointer path{fill:#000;stroke:#fff;stroke-width:2;stroke-linejoin:round;transition:fill .15s}
+.pointer.link path{fill:#14d990;stroke:#000}
