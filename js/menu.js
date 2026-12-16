@@ -70,35 +70,57 @@ document.addEventListener("DOMContentLoaded", () => {
     last = y;
   }, { passive: true });
 
-  /* Foto: kartu dibalik. Seluruh bingkai jadi area pemicu.
-     Mouse: masuk = balik ke santai, keluar = balik ke formal. HP: usap atau ketuk. */
+  /* Foto baling-baling: setiap usapan memutar kartu SEARAH usapan (kiri atau kanan),
+     dari sisi mana pun masuknya. Usapan cepat memutar lebih banyak. */
   const portrait = document.querySelector(".portrait");
   const flipper = portrait.querySelector(".flipper");
   const casual = portrait.querySelector(".casual");
   const photos = [1, 2, 3].map(n => `/assets/images/santai-${n}.jpg`);
   photos.forEach(src => { new Image().src = src; });   // muat lebih dulu
-  let next = 0, angle = 0, flipped = false, startX = null;
+  let next = 0, angle = 0, flipped = false, timer = 0;
+  let lastX = null, lastTime = 0, travel = 0, stroke = 0;
 
-  function flip(show, direction) {
-    if (show === flipped) return;
-    flipped = show;
-    if (flipped) casual.src = photos[next++ % photos.length];   // tiap dibalik, ganti foto
-    angle += direction * 180;
+  function spin(direction, turns = 1) {   // turns ganjil = sisi foto berganti
+    flipped = !flipped;
+    if (flipped) casual.src = photos[next++ % photos.length];
+    angle += direction * 180 * turns;
+    flipper.style.transitionDuration = turns > 1 ? "1.1s" : ".6s";
     flipper.style.transform = `rotateY(${angle}deg)`;
     portrait.setAttribute("aria-pressed", String(flipped));
   }
 
-  portrait.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") flip(true, 1); });
-  portrait.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") flip(false, -1); });
-  portrait.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") startX = e.clientX; });
-  portrait.addEventListener("pointercancel", () => { startX = null; });   // sedang scroll
+  const start = e => { clearTimeout(timer); lastX = e.clientX; lastTime = e.timeStamp; travel = 0; stroke = 0; };
+  portrait.addEventListener("pointerenter", start);
+  portrait.addEventListener("pointerdown", start);
+  portrait.addEventListener("pointermove", e => {
+    if (lastX === null) return start(e);
+    const dx = e.clientX - lastX;
+    const speed = Math.abs(dx) / Math.max(8, e.timeStamp - lastTime);   // px per milidetik
+    lastX = e.clientX;
+    lastTime = e.timeStamp;
+    if (!dx) return;
+    travel = Math.sign(dx) === Math.sign(travel) ? travel + dx : dx;
+    const direction = Math.sign(travel);
+    // satu putaran per usapan; berbalik arah dihitung usapan baru
+    if (Math.abs(travel) > 24 && direction !== stroke) {
+      stroke = direction;
+      spin(direction, speed > 1.5 ? 3 : 1);
+    }
+  });
   portrait.addEventListener("pointerup", e => {
-    if (e.pointerType === "mouse" || startX === null) return;
-    flip(!flipped, e.clientX - startX < -10 ? -1 : 1);   // berputar mengikuti arah usapan
-    startX = null;
+    // Di HP, ketukan tanpa usapan juga membalik.
+    if (e.pointerType !== "mouse" && !stroke) spin(1);
+    if (e.pointerType !== "mouse") lastX = null;
+  });
+  portrait.addEventListener("pointercancel", () => { lastX = null; });   // sedang scroll
+  portrait.addEventListener("pointerleave", e => {
+    const last = stroke || -1;
+    lastX = null;
+    // Ditinggal sebentar: putar kembali ke foto formal.
+    if (e.pointerType === "mouse") timer = setTimeout(() => { if (flipped) spin(last); }, 1200);
   });
   // Keyboard (Enter/Spasi)
-  portrait.addEventListener("click", e => { if (e.detail === 0) flip(!flipped, 1); });
+  portrait.addEventListener("click", e => { if (e.detail === 0) spin(1); });
 
   /* Angka menghitung naik sekali saat halaman dibuka */
   if (!reduced) {
