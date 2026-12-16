@@ -218,7 +218,7 @@ body,.page{background:#fff;color:#000}
 .button:hover{background:#000;color:#fff}
 .button-primary:hover{color:var(--green)}
 .portrait{border:3px solid #000;box-shadow:14px 14px 0 var(--green)}
-.portrait:hover,.portrait:focus-visible{box-shadow:-14px 14px 0 var(--green)}
+.portrait:hover,.portrait:focus-visible{box-shadow:14px 14px 0 var(--green)}
 .project-meta-row{border-color:#e2e2e2}
 .page-lead{color:#444}
 .back-link,.page-hero .text-link{color:var(--green-deep)}
@@ -264,10 +264,17 @@ body,.page{background:#fff;color:#000}
 .button{border-width:2px}
 .journey-list{border-top-width:3px}
 
-/* Kursor buatan */
-.strip{cursor:grab;user-select:none;-webkit-user-select:none}
+
+/* Foto dibalik: bingkai dan bayangan menempel di kedua sisi kartu */
+.portrait,.portrait:hover,.portrait:focus-visible{overflow:visible;border:0;background:none;box-shadow:none;perspective:1200px}
+.flipper{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.2,.4,1)}
+.portrait .flipper img{border:3px solid #000;border-radius:12px;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.portrait .formal{box-shadow:14px 14px 0 var(--green)}
+.portrait .casual{transform:rotateY(180deg);box-shadow:14px 14px 0 var(--green)}
+
+/* Kursor kotak hitam, menggantikan kursor bawaan. Tepi putih tipis agar terlihat di bagian hitam. */
+.strip{user-select:none;-webkit-user-select:none}
 html.has-cursor,html.has-cursor *,html.has-cursor ::backdrop{cursor:none!important}
-.pointer{position:fixed;inset:auto;left:0;top:0;margin:0;padding:0;border:0;background:none;overflow:visible;width:26px;height:30px;pointer-events:none;z-index:9999;display:none}
+.pointer{position:fixed;inset:auto;left:0;top:0;width:30px;height:30px;margin:-15px;padding:0;border:3px solid #000;border-radius:8px;background:transparent;box-shadow:0 0 0 1.5px #fff,inset 0 0 0 1.5px #fff;overflow:visible;pointer-events:none;z-index:9999;display:none;transition:width .15s,height .15s,margin .15s}
 .pointer.on{display:block}
-.pointer path{fill:#000;stroke:#fff;stroke-width:2;stroke-linejoin:round;transition:fill .15s}
-.pointer.link path{fill:#14d990;stroke:#000}
+.pointer.link{width:46px;height:46px;margin:-23px}

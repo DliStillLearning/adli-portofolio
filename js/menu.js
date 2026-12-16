@@ -70,69 +70,35 @@ document.addEventListener("DOMContentLoaded", () => {
     last = y;
   }, { passive: true });
 
-  /* Foto: garis geser setinggi bingkai. Kiri garis = foto santai, kanan = formal.
-     Geser sampai tepi kanan untuk mengganti seluruh bingkai. */
+  /* Foto: kartu dibalik. Seluruh bingkai jadi area pemicu.
+     Mouse: masuk = balik ke santai, keluar = balik ke formal. HP: usap atau ketuk. */
   const portrait = document.querySelector(".portrait");
-  const canvas = portrait.querySelector(".face-layer");
-  const ctx = canvas.getContext("2d");
-  const W = canvas.width, H = canvas.height;
-  const faces = [1, 2, 3].map(n => Object.assign(new Image(), { src: `/assets/images/santai-${n}.jpg` }));
-  let index = 0, shown = 0, goal = 0, timer = 0, frame = 0;
+  const flipper = portrait.querySelector(".flipper");
+  const casual = portrait.querySelector(".casual");
+  const photos = [1, 2, 3].map(n => `/assets/images/santai-${n}.jpg`);
+  photos.forEach(src => { new Image().src = src; });   // muat lebih dulu
+  let next = 0, angle = 0, flipped = false, startX = null;
 
-  function draw() {
-    frame = 0;
-    shown += (goal - shown) * 0.3;
-    if (Math.abs(goal - shown) < 0.004) shown = goal;
-    ctx.clearRect(0, 0, W, H);
-    const x = Math.round(W * shown);
-    const face = faces[index];
-    if (x > 0 && face.complete && face.naturalWidth) {
-      ctx.drawImage(face, 0, 0, face.naturalWidth * shown, face.naturalHeight, 0, 0, x, H);
-      if (shown < 1) {
-        ctx.fillStyle = "#14d990";
-        ctx.fillRect(x - 5, 0, 10, H);
-      }
-    }
-    if (shown !== goal) render();
-    else if (goal === 0 && portrait.dataset.used) {
-      delete portrait.dataset.used;
-      index = (index + 1) % faces.length;   // giliran foto berikutnya
-    }
+  function flip(show, direction) {
+    if (show === flipped) return;
+    flipped = show;
+    if (flipped) casual.src = photos[next++ % photos.length];   // tiap dibalik, ganti foto
+    angle += direction * 180;
+    flipper.style.transform = `rotateY(${angle}deg)`;
+    portrait.setAttribute("aria-pressed", String(flipped));
   }
-  function render() { if (!frame) frame = requestAnimationFrame(draw); }
-  function slideTo(value) {
-    goal = value;
-    if (value > 0) portrait.dataset.used = "1";
-    render();
-  }
-  function follow(e) {
-    clearTimeout(timer);
-    const box = canvas.getBoundingClientRect();
-    const ratio = (e.clientX - box.left) / box.width;
-    slideTo(Math.min(1, Math.max(0, (ratio - 0.08) / 0.84)));   // tepi sedikit dilonggarkan
-  }
-  const back = delay => { clearTimeout(timer); timer = setTimeout(() => slideTo(0), delay); };
 
-  portrait.addEventListener("pointermove", follow);
-  portrait.addEventListener("pointerdown", e => {
-    if (e.pointerType !== "mouse") portrait.setPointerCapture(e.pointerId);
-    follow(e);
-  });
-  // Di HP: setelah jari diangkat, selesaikan geserannya lalu kembali.
+  portrait.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") flip(true, 1); });
+  portrait.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") flip(false, -1); });
+  portrait.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") startX = e.clientX; });
+  portrait.addEventListener("pointercancel", () => { startX = null; });   // sedang scroll
   portrait.addEventListener("pointerup", e => {
-    if (e.pointerType === "mouse") return;
-    slideTo(goal > 0.35 ? 1 : 0);
-    back(2500);
+    if (e.pointerType === "mouse" || startX === null) return;
+    flip(!flipped, e.clientX - startX < -10 ? -1 : 1);   // berputar mengikuti arah usapan
+    startX = null;
   });
-  portrait.addEventListener("pointercancel", () => back(300));
-  portrait.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") back(400); });
-  // Keyboard (Enter/Spasi): tampilkan atau sembunyikan foto santai penuh.
-  portrait.addEventListener("click", e => {
-    if (e.detail !== 0) return;
-    const open = goal !== 1;
-    portrait.setAttribute("aria-pressed", String(open));
-    slideTo(open ? 1 : 0);
-  });
+  // Keyboard (Enter/Spasi)
+  portrait.addEventListener("click", e => { if (e.detail === 0) flip(!flipped, 1); });
 
   /* Angka menghitung naik sekali saat halaman dibuka */
   if (!reduced) {
