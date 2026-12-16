@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  /* Carousel bahasa: default ke kanan, kecepatan dan arah mengikuti kursor, bisa ditahan/ditarik */
+  /* Carousel bahasa: jalan terus; arah hanya berubah lewat gerakan kursor di dalam garisnya */
   const strip = document.createElement("div");
   strip.className = "strip";
   const set = [["HTML","html5-plain"],["CSS","css3-plain"],["JavaScript","javascript-plain"],["PHP","php-plain"],["Java","java-plain"],["Dart","dart-plain"],["C#","csharp-plain"],["Laravel","laravel-original"],["Flutter","flutter-plain"],["MySQL","mysql-original"],["SQL Server","microsoftsqlserver-plain"],["Git","git-plain"]]
@@ -84,26 +84,28 @@ document.addEventListener("DOMContentLoaded", () => {
     + `<ul aria-hidden="true">${set}</ul>`.repeat(3) + `</div>`;
   document.getElementById("home").after(strip);
   const track = strip.firstElementChild;
-  // speed: piksel per frame. Positif = ke kanan (default), negatif = ke kiri, 0 = berhenti.
-  let offset = 0, speed = 1, lastX = null, dragging = false, hovering = false, movedAt = 0;
-  addEventListener("pointermove", e => {
-    const dx = lastX === null ? 0 : e.clientX - lastX;
-    lastX = e.clientX;
-    if (dragging) { offset += dx; speed = dx; movedAt = performance.now(); }
-    else if (e.pointerType === "mouse" && Math.abs(dx) > 2) {
-      speed = Math.max(-35, Math.min(35, dx * 0.7));
-      movedAt = performance.now();
-    }
-  }, { passive: true });
+  // direction menetap sampai kursor digeser berlawanan DI DALAM carousel. Tahan klik = berhenti.
+  let offset = 0, direction = 1, speed = 1, lastX = null, dragging = false;
+  strip.addEventListener("pointerenter", e => { lastX = e.clientX; });
   strip.addEventListener("pointerdown", e => {
     dragging = true;
     lastX = e.clientX;
     speed = 0;
     strip.setPointerCapture(e.pointerId);
   });
+  strip.addEventListener("pointermove", e => {
+    const dx = lastX === null ? 0 : e.clientX - lastX;
+    lastX = e.clientX;
+    const box = strip.getBoundingClientRect();
+    if (e.clientY < box.top || e.clientY > box.bottom) return;   // di luar garis: abaikan
+    if (dragging) offset += dx;
+    if (Math.abs(dx) > 2) {
+      direction = Math.sign(dx);
+      if (!dragging) speed = direction * Math.min(20, Math.max(Math.abs(speed), Math.abs(dx) * 0.6));
+    }
+  });
   ["pointerup", "pointercancel"].forEach(type => strip.addEventListener(type, () => { dragging = false; }));
-  strip.addEventListener("pointerenter", e => { hovering = e.pointerType === "mouse"; });
-  strip.addEventListener("pointerleave", () => { hovering = false; });
+  strip.addEventListener("pointerleave", () => { lastX = null; });
 
   /* Nama jatuh per huruf */
   const title = document.querySelector(".hero-copy h1");
@@ -169,11 +171,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!document.documentElement.classList.contains("menu-open")) bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
     if (!still) {
       const width = track.firstElementChild.offsetWidth || 1;
-      const idle = now - movedAt > 120;
-      if (dragging) { if (idle) speed = 0; }
-      else {
-        const rest = hovering && idle ? 0 : 1;              // kursor diam di strip = berhenti
-        speed += (rest - speed) * (rest === 0 ? 0.2 : 0.04);
+      if (!dragging) {
+        speed += (direction - speed) * 0.04;                       // pelan lagi, arah tetap
         offset += speed * (1 + boost * 0.15);
       }
       offset = ((offset % width) + width) % width;
