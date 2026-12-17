@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* Carousel bahasa: jalan terus; tahan = berhenti, lempar = meluncur cepat lalu melambat */
   const strip = document.createElement("div");
   strip.className = "strip";
-  const set = [["HTML","html5-plain"],["CSS","css3-plain"],["JavaScript","javascript-plain"],["PHP","php-plain"],["Java","java-plain"],["Dart","dart-plain"],["C#","csharp-plain"],["Laravel","laravel-original"],["Flutter","flutter-plain"],["MySQL","mysql-original"],["SQL Server","microsoftsqlserver-plain"],["Git","git-plain"]]
+  const set = [["HTML","html5-plain"],["CSS","css3-plain"],["JavaScript","javascript-plain"],["PHP","php-plain"],["Java","java-plain"],["Dart","dart-plain"],["Python","python-plain"],["Django","django-plain"],["C#","csharp-plain"],["Laravel","laravel-original"],["Flutter","flutter-plain"],["MySQL","mysql-original"],["SQL Server","microsoftsqlserver-plain"],["Git","git-plain"]]
     .map(([name, icon]) => `<li><i class="devicon-${icon}" aria-hidden="true"></i>${name}</li>`).join("");
   strip.innerHTML = `<div class="strip-track"><ul aria-label="Bahasa dan teknologi">${set}</ul>`
     + `<ul aria-hidden="true">${set}</ul>`.repeat(3) + `</div>`;

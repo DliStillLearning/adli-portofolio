@@ -289,3 +289,16 @@ html.has-cursor,html.has-cursor *,html.has-cursor ::backdrop{cursor:none!importa
 /* Halaman membesar saat menu dipilih */
 .menu-open.menu-zoom .page{transform:none;border-radius:0;box-shadow:none}
 .menu-zoom .drawer{opacity:0}
+
+/* HP: ruang di bawah navbar kaca (tinggi 73px) supaya judul tidak tertimpa setelah pilih menu */
+@media (max-width:600px){
+  section.timeline-section:not(.hero-section){padding-top:141px}
+  .hero-section{padding-top:141px}
+}
+
+/* Seluruh kartu proyek membuka halaman detail */
+.showcase-card{position:relative}
+.card-link{color:inherit;text-decoration:none}
+.card-link::after{content:"";position:absolute;inset:0;z-index:1}
+
+@media (max-width:600px){.page-hero h1{font-size:clamp(2.2rem,10.5vw,3rem);overflow-wrap:anywhere}}

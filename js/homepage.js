@@ -558,6 +558,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     document.body.classList.add("modal-open");
+    window.overlay.open(() => closeModal());
   };
 
   /*
@@ -809,6 +810,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const cleanupModal = () => {
     document.body.classList.remove("modal-open");
+    window.overlay.done();
   };
 
   const closeModal = () => {
