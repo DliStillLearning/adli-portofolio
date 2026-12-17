@@ -24,14 +24,12 @@ h3{font-size:1.45rem;font-weight:650;letter-spacing:-.01em}
 
 /* topbar + drawer */
 .topbar{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(20px,4vw,48px);transition:transform .35s,background .25s}
-.topbar.is-solid{background:rgba(0,0,0,.92)}
-.topbar.is-hidden{transform:translateY(-100%)}
 .wordmark{font-family:var(--display);font-weight:800;font-size:1.25rem}
 .wordmark span{color:var(--green)}
 .menu-button{background:var(--green);color:#000;font-weight:700;padding:9px 22px;border-radius:99px}
 .drawer{position:fixed;inset:0 auto 0 0;width:min(42vw,480px);padding:100px clamp(20px,4vw,56px) 30px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;visibility:hidden;opacity:0;transform:translateX(-30px);transition:.4s}
 .drawer-link{font:700 clamp(1.7rem,3.6vw,2.9rem)/1.3 var(--display);color:#8c8c8c;transition:color .2s,padding .2s}
-.drawer-link:hover,.drawer-link:focus-visible{color:var(--green);padding-left:14px}
+.drawer-link.is-active,.drawer-link:focus-visible{color:var(--green);padding-left:14px}
 .drawer p{margin-top:auto;color:#8c8c8c;font-size:.85rem}
 .page{background:var(--black);transform-origin:left center;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-radius .5s}
 .menu-open{overflow:hidden}
@@ -211,7 +209,6 @@ body,.page{background:#fff;color:#000}
 #home,#about,#projects,#certificates,.detail-grid{--bg:#fff;--fg:#000;--muted:#555;--line:#e2e2e2;--card:#f2f3f2;background:var(--bg);color:var(--fg)}
 #journey,#skills,#contact{--bg:#000;--fg:#fff;--muted:#a8a8a8;--line:#2a2a2a;--card:#111;background:#000;color:#fff}
 .topbar{color:#000}
-.topbar.is-solid{background:rgba(255,255,255,.93);box-shadow:0 1px 0 #e2e2e2}
 .menu-open .topbar{color:#fff;box-shadow:none}
 .wordmark span{color:var(--green-deep)}
 .hero-intro{color:#444}
@@ -284,3 +281,11 @@ html.has-cursor,html.has-cursor *,html.has-cursor ::backdrop{cursor:none!importa
   .project-gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
   .project-gallery .showcase-card{flex:0 0 calc((100% - 40px) / 3);min-width:0}
 }
+
+/* Navbar kaca: selalu terlihat, isi halaman yang lewat di belakangnya jadi blur */
+.topbar,.menu-open.menu-zoom .topbar{color:#000;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.45);box-shadow:0 8px 24px -18px rgba(0,0,0,.5)}
+.menu-open .topbar{color:#fff;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent;box-shadow:none}
+.menu-open.menu-zoom .topbar{color:#000;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* Halaman membesar saat menu dipilih */
+.menu-open.menu-zoom .page{transform:none;border-radius:0;box-shadow:none}
+.menu-zoom .drawer{opacity:0}

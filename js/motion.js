@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  /* Carousel bahasa: jalan terus; arah hanya berubah lewat gerakan kursor di dalam garisnya */
+  /* Carousel bahasa: jalan terus; tahan = berhenti, lempar = meluncur cepat lalu melambat */
   const strip = document.createElement("div");
   strip.className = "strip";
   const set = [["HTML","html5-plain"],["CSS","css3-plain"],["JavaScript","javascript-plain"],["PHP","php-plain"],["Java","java-plain"],["Dart","dart-plain"],["C#","csharp-plain"],["Laravel","laravel-original"],["Flutter","flutter-plain"],["MySQL","mysql-original"],["SQL Server","microsoftsqlserver-plain"],["Git","git-plain"]]
@@ -84,28 +84,40 @@ document.addEventListener("DOMContentLoaded", () => {
     + `<ul aria-hidden="true">${set}</ul>`.repeat(3) + `</div>`;
   document.getElementById("home").after(strip);
   const track = strip.firstElementChild;
-  // direction menetap sampai kursor digeser berlawanan DI DALAM carousel. Tahan klik = berhenti.
-  let offset = 0, direction = 1, speed = 1, lastX = null, dragging = false;
-  strip.addEventListener("pointerenter", e => { lastX = e.clientX; });
+  // Hover tidak berpengaruh. Hanya klik-tahan / jari menahan yang menghentikan.
+  const BASE = 1, MAX = 60;                      // piksel per frame (60 fps)
+  let offset = 0, direction = 1, speed = BASE, dragging = false, samples = [], lastFrame = 0;
+  const clampSpeed = v => Math.max(-MAX, Math.min(MAX, v));
   strip.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
     dragging = true;
-    lastX = e.clientX;
     speed = 0;
+    samples = [{ x: e.clientX, t: e.timeStamp }];
     strip.setPointerCapture(e.pointerId);
   });
   strip.addEventListener("pointermove", e => {
-    const dx = lastX === null ? 0 : e.clientX - lastX;
-    lastX = e.clientX;
-    const box = strip.getBoundingClientRect();
-    if (e.clientY < box.top || e.clientY > box.bottom) return;   // di luar garis: abaikan
-    if (dragging) offset += dx;
-    if (Math.abs(dx) > 2) {
-      direction = Math.sign(dx);
-      if (!dragging) speed = direction * Math.min(20, Math.max(Math.abs(speed), Math.abs(dx) * 0.6));
-    }
+    if (!dragging) return;
+    offset += e.clientX - samples[samples.length - 1].x;
+    samples.push({ x: e.clientX, t: e.timeStamp });
+    while (samples.length > 2 && e.timeStamp - samples[0].t > 100) samples.shift();
   });
-  ["pointerup", "pointercancel"].forEach(type => strip.addEventListener(type, () => { dragging = false; }));
-  strip.addEventListener("pointerleave", () => { lastX = null; });
+  const release = e => {
+    if (!dragging) return;
+    dragging = false;
+    const first = samples[0], end = samples[samples.length - 1];
+    // Jari/kursor diam dulu sebelum dilepas = tidak ada lemparan.
+    const fling = e.timeStamp - end.t < 80 && end.t > first.t
+      ? (end.x - first.x) / (end.t - first.t) * 16.7 : 0;
+    if (Math.abs(fling) > 2) { direction = Math.sign(fling); speed = clampSpeed(fling * 1.4); }
+  };
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(type => strip.addEventListener(type, release));
+  // Geser dua jari di touchpad juga melempar.
+  strip.addEventListener("wheel", e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;    // scroll halaman biasa
+    e.preventDefault();
+    speed = clampSpeed(speed - e.deltaX * 0.15);
+    direction = Math.sign(speed) || direction;
+  }, { passive: false });
 
   /* Nama jatuh per huruf */
   const title = document.querySelector(".hero-copy h1");
@@ -171,9 +183,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!document.documentElement.classList.contains("menu-open")) bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
     if (!still) {
       const width = track.firstElementChild.offsetWidth || 1;
+      const step = Math.min(3, (now - lastFrame) / 16.7 || 1);
+      lastFrame = now;
       if (!dragging) {
-        speed += (direction - speed) * 0.04;                       // pelan lagi, arah tetap
-        offset += speed * (1 + boost * 0.15);
+        // tenaga habis pelan-pelan sampai kembali ke kecepatan awal
+        speed += (direction * BASE - speed) * (1 - Math.pow(0.975, step));
+        offset += speed * step;
       }
       offset = ((offset % width) + width) % width;
       track.style.transform = `translateX(${offset - width}px)`;

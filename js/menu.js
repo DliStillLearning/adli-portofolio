@@ -16,7 +16,21 @@ document.addEventListener("DOMContentLoaded", () => {
     return el.offsetTop - page.firstElementChild.offsetTop; // offsetTop tidak terpengaruh scale
   };
 
+  let zoomTimer = 0;
+  let pointerType = "mouse";
+
   drawer.inert = true;
+
+  // Hanya satu tulisan menu yang menyala.
+  const light = id => links.forEach(a => a.classList.toggle("is-active", a.hash === `#${id}`));
+  const currentId = () => {
+    const passed = links.map(a => a.hash.slice(1)).filter(id => topOf(id) <= savedY + innerHeight * 0.4);
+    return passed.pop() || "home";
+  };
+  const cancelZoom = () => {
+    clearTimeout(zoomTimer);
+    root.classList.remove("menu-zoom");
+  };
 
   const openMenu = () => {
     savedY = window.scrollY;
@@ -27,10 +41,11 @@ document.addEventListener("DOMContentLoaded", () => {
     page.scrollTop = savedY;
     button.textContent = "Tutup";
     button.setAttribute("aria-expanded", "true");
-    topbar.classList.remove("is-hidden");
+    light(currentId());
   };
 
   const closeMenu = (targetY = savedY) => {
+    cancelZoom();
     open = false;
     root.classList.remove("menu-open");
     page.inert = false;
@@ -50,25 +65,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
   links.forEach(link => {
     const id = link.hash.slice(1);
-    link.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") preview(topOf(id)); });
-    link.addEventListener("focus", () => preview(topOf(id)));
+    const peek = () => { cancelZoom(); light(id); preview(topOf(id)); };
+    link.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") peek(); });
+    link.addEventListener("pointerdown", e => { pointerType = e.pointerType; });
+    link.addEventListener("focus", () => { if (link.matches(":focus-visible")) peek(); });
     link.addEventListener("click", e => {
       e.preventDefault();
       const y = topOf(id);
-      closeMenu(y);
+      const touch = e.detail !== 0 && pointerType !== "mouse";
+      // Di HP loncat dekat ke tujuan dulu, supaya preview sampai sebelum jeda habis.
+      if (touch && !reduced) page.scrollTo({ top: Math.max(0, y - 220), behavior: "instant" });
+      peek();
       history.replaceState(null, "", `#${id}`);
+      if (reduced) return closeMenu(y);
+      // Di layar sentuh: tahan sebentar supaya preview terlihat, lalu halaman membesar.
+      const wait = touch ? 700 : 0;
+      zoomTimer = setTimeout(() => {
+        page.scrollTo({ top: y, behavior: "instant" });
+        root.classList.add("menu-zoom");
+        zoomTimer = setTimeout(() => closeMenu(y), 500);
+      }, wait);
     });
   });
-  drawer.addEventListener("pointerleave", () => { if (open) preview(savedY); });
+  drawer.addEventListener("pointerleave", e => {
+    if (e.pointerType !== "mouse" || !open || root.classList.contains("menu-zoom")) return;
+    light(currentId());
+    preview(savedY);
+  });
 
-  /* Navbar reveal: sembunyi saat scroll turun, muncul saat scroll naik */
-  let last = window.scrollY;
-  window.addEventListener("scroll", () => {
-    const y = window.scrollY;
-    if (!open) topbar.classList.toggle("is-hidden", y > last && y > 120);
-    topbar.classList.toggle("is-solid", y > 40);
-    last = y;
-  }, { passive: true });
+  /* Navbar selalu terlihat (efek kaca di css/site.css) */
 
   /* Foto baling-baling: setiap usapan memutar kartu SEARAH usapan (kiri atau kanan),
      dari sisi mana pun masuknya. Usapan cepat memutar lebih banyak. */
