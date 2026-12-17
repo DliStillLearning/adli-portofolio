@@ -42,11 +42,9 @@ document.addEventListener("DOMContentLoaded", () => {
     button.textContent = "Tutup";
     button.setAttribute("aria-expanded", "true");
     light(currentId());
-    overlay.open(() => closeMenu());
   };
 
-  const closeMenu = (targetY = savedY, hash = "") => {
-    if (!open) return;
+  const closeMenu = (targetY = savedY) => {
     cancelZoom();
     open = false;
     root.classList.remove("menu-open");
@@ -56,7 +54,6 @@ document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo({ top: targetY, behavior: "instant" });
     button.textContent = "Menu";
     button.setAttribute("aria-expanded", "false");
-    overlay.done(hash ? () => history.replaceState(null, "", hash) : null);
   };
 
   const preview = y => page.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
@@ -79,13 +76,14 @@ document.addEventListener("DOMContentLoaded", () => {
       // Di HP loncat dekat ke tujuan dulu, supaya preview sampai sebelum jeda habis.
       if (touch && !reduced) page.scrollTo({ top: Math.max(0, y - 220), behavior: "instant" });
       peek();
-      if (reduced) return closeMenu(y, `#${id}`);
+      history.replaceState(null, "", `#${id}`);
+      if (reduced) return closeMenu(y);
       // Di layar sentuh: tahan sebentar supaya preview terlihat, lalu halaman membesar.
       const wait = touch ? 700 : 0;
       zoomTimer = setTimeout(() => {
         page.scrollTo({ top: y, behavior: "instant" });
         root.classList.add("menu-zoom");
-        zoomTimer = setTimeout(() => closeMenu(y, `#${id}`), 500);
+        zoomTimer = setTimeout(() => closeMenu(y), 500);
       }, wait);
     });
   });
