@@ -20,4 +20,4 @@ Simpan PDF asli di `assets/documents/certificates/`, lalu edit `data/certificate
 Simpan screenshot di `assets/images/projects/` lalu ganti placeholder pada halaman detail project yang sesuai. Jangan menambahkan screenshot atau data yang bukan milik project.
 
 ## Deployment Vercel
-Import repository GitHub ke Vercel sebagai project statis. Tidak memerlukan build command atau database. Setelah deployment, cek navigasi anchor, halaman detail project, PDF viewer, dan layout pada beberapa lebar layar.
+Import repository GitHub ke Vercel sebagai project statis. Tidak memerlukan build command atau database. Setelah deployment, cek navigasi anchor, PDF viewer, dan layout pada beberapa lebar layar.

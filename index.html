@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio Muhamad Adli Irawan — proyek web, aplikasi desktop, mobile, dan game interaktif.">
+  <meta name="description" content="Muhamad Adli Irawan, full stack developer: proyek web, desktop, mobile, dan game.">
   <meta name="theme-color" content="#ffffff">
-  <title>Adli Irawan — Developer Portfolio</title>
+  <title>Muhamad Adli Irawan - Full Stack Developer</title>
 
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 
@@ -26,6 +26,7 @@
   <script src="/data/contacts.js" defer></script>
   <script src="/js/utils.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="/js/overlay.js" defer></script>
   <script src="/js/homepage.js" defer></script>
   <script src="/js/menu.js" defer></script>
   <script src="/js/motion.js" defer></script>
@@ -79,7 +80,7 @@
       </div>
 
       <dl class="container stats">
-        <div><dt>Proyek dibangun</dt><dd data-count="6">6</dd></div>
+        <div><dt>Proyek dibangun</dt><dd data-count="8">8</dd></div>
         <div><dt>Sertifikat</dt><dd data-count="7">7</dd></div>
         <div><dt>Platform: web, desktop, mobile, game</dt><dd data-count="4">4</dd></div>
         <div><dt>Kompeten BNSP</dt><dd>Junior Coder</dd></div>
@@ -234,7 +235,7 @@
                 type="button"
                 data-project-filter="all"
                 aria-pressed="true">
-                Semua <span>06</span>
+                Semua <span>08</span>
               </button>
 
               <button
@@ -242,7 +243,7 @@
                 type="button"
                 data-project-filter="web"
                 aria-pressed="false">
-                Web <span>02</span>
+                Web <span>04</span>
               </button>
 
               <button
@@ -453,6 +454,50 @@
                   </div>
                 </div>
               </article>
+
+              <!-- 07: BLOG PRIBADI -->
+              <article class="showcase-card" data-project-category="web" style="--card-index:0">
+                <div class="showcase-media">
+                  <img src="/assets/images/projects/blog-pribadi.png" alt="Halaman depan Blog Pribadi" loading="lazy">
+                </div>
+
+                <div class="showcase-copy">
+                  <div class="showcase-title-row">
+                    <h3>Blog Pribadi</h3>
+                    <span class="showcase-status"><i></i> Selesai</span>
+                  </div>
+
+                  <p>Blog berbasis Django untuk menulis artikel dan menerima pesan dari pengunjung.</p>
+
+                  <div class="showcase-tags" aria-label="Teknologi Blog Pribadi">
+                    <span class="tech-chip"><i class="devicon-python-plain colored" aria-hidden="true"></i>Python</span>
+                    <span class="tech-chip"><i class="devicon-django-plain" aria-hidden="true"></i>Django</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 08: GEODESCRIPTION -->
+              <article class="showcase-card" data-project-category="web" style="--card-index:1">
+                <div class="showcase-media">
+                  <img src="/assets/images/projects/geodescription.png" alt="Peta GeoDescription dengan informasi lokasi" loading="lazy">
+                </div>
+
+                <div class="showcase-copy">
+                  <div class="showcase-title-row">
+                    <h3>GeoDescription</h3>
+                    <span class="showcase-status"><i></i> Selesai</span>
+                  </div>
+
+                  <p>Masukkan titik koordinat, lalu nama lokasi dan rinciannya seperti kecamatan muncul di peta.</p>
+
+                  <div class="showcase-tags" aria-label="Teknologi GeoDescription">
+                    <span class="tech-chip">Leaflet</span>
+                    <span class="tech-chip">OpenStreetMap</span>
+                    <span class="tech-chip">REST API</span>
+                    <span class="tech-chip"><i class="devicon-postman-plain colored" aria-hidden="true"></i>Postman</span>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
         </div>
@@ -482,6 +527,11 @@
               <div class="skill-group">
                 <span class="skill-group-label">Web</span>
                 <div class="skill-cloud">
+                  <span class="skill-chip">
+                    <i class="devicon-python-plain" aria-hidden="true"></i>
+                    Python
+                  </span>
+
                   <span class="skill-chip">
                     <i class="devicon-html5-plain" aria-hidden="true"></i>
                     HTML5
@@ -587,6 +637,11 @@
               <div class="skill-group">
                 <span class="skill-group-label">Tools dan version control</span>
                 <div class="skill-cloud">
+                  <span class="skill-chip">
+                    <i class="devicon-postman-plain" aria-hidden="true"></i>
+                    Postman
+                  </span>
+
                   <span class="skill-chip">
                     <i class="devicon-git-plain" aria-hidden="true"></i>
                     Git
