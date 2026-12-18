@@ -31,38 +31,28 @@ document.addEventListener("DOMContentLoaded", () => {
     const box = canvas.getBoundingClientRect();
     const mx = mouse.x - box.left, my = mouse.y - box.top;
 
-    // hero: terowongan bingkai yang maju ke arah penonton, pusatnya mengikuti kursor
     if (!dark) {
-      const inside = my > 0 && my < height;
-      const cx = width / 2 + (inside ? (mx - width / 2) * 0.18 : 0);
-      const cy = height * 0.45 + (inside ? (my - height * 0.45) * 0.18 : 0);
-      for (let n = 0; n < 12; n++) {
-        const depth = ((n + t * 0.9) % 12) / 12;
-        const scale = depth * depth * 1.5 + 0.04;
-        const w = width * scale, h = height * scale;
-        ctx.beginPath();
-        ctx.roundRect(cx - w / 2, cy - h / 2, w, h, 12);
-        ctx.strokeStyle = n % 4 === 0 ? `rgba(0,150,99,${depth * 0.9})` : `rgba(0,0,0,${depth * 0.34})`;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
+      // putih: grid titik diam; hanya titik di dekat kursor yang menyala jade
+      const gap = 30;
+      for (let y = gap / 2; y < height; y += gap) {
+        for (let x = gap / 2; x < width; x += gap) {
+          const d = Math.hypot(x - mx, y - my);
+          const glow = d < 150 ? (1 - d / 150) ** 2 : 0;
+          ctx.fillStyle = glow ? `rgba(0,150,99,${0.18 + glow * 0.7})` : "rgba(0,0,0,.14)";
+          ctx.beginPath();
+          ctx.arc(x, y, 1.2 + glow * 1.8, 0, 6.2832);
+          ctx.fill();
+        }
       }
-    }
-
-    // garis-garis gelombang, membesar di dekat kursor
-    for (let line = 0; line < 9; line++) {
+    } else {
+      // hitam: satu garis tipis, sangat lambat (sangat lambat), tidak bereaksi pada kursor
       ctx.beginPath();
-      for (let x = 0; x <= width + 44; x += 44) {
-        const near = Math.exp(-(((x - mx) / 180) ** 2)) * (my > 0 && my < height ? 1 : 0);
-        const amp = 22 + line * 4 + boost * 1.4 + near * 80;
-        const y = height * (dark ? 0.87 : 0.7) + (line - 4) * 13
-          + Math.sin(x * 0.008 + t * 1.6 + line * 0.45) * amp * Math.sin(x * 0.0022 - t * 0.5 + line * 0.1);
+      for (let x = 0; x <= width + 20; x += 20) {
+        const y = height * 0.9 + Math.sin(x * 0.006 - t * 0.31) * 12;
         x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
       }
-      ctx.strokeStyle = line % 4 === 0
-        ? `rgba(20,217,144,${dark ? 0.55 : 0.75})`
-        : dark ? "rgba(255,255,255,.2)" : "rgba(0,0,0,.16)";
-      ctx.lineWidth = line % 4 === 0 ? 3 : 1.5;
-      ctx.lineJoin = "miter";
+      ctx.strokeStyle = "rgba(20,217,144,.55)";
+      ctx.lineWidth = 1.5;
       ctx.stroke();
     }
 
