@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
         for (let x = gap / 2; x < width; x += gap) {
           const d = Math.hypot(x - mx, y - my);
           const glow = d < 150 ? (1 - d / 150) ** 2 : 0;
-          ctx.fillStyle = glow ? `rgba(0,150,99,${0.18 + glow * 0.7})` : "rgba(0,0,0,.14)";
+          ctx.fillStyle = glow ? `rgba(15,118,110,${0.2 + glow * 0.7})` : "rgba(13,17,23,.14)";
           ctx.beginPath();
           ctx.arc(x, y, 1.2 + glow * 1.8, 0, 6.2832);
           ctx.fill();
@@ -51,13 +51,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const y = height * 0.9 + Math.sin(x * 0.006 - t * 0.31) * 12;
         x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
       }
-      ctx.strokeStyle = "rgba(20,217,144,.55)";
+      ctx.strokeStyle = "rgba(94,234,212,.5)";
       ctx.lineWidth = 1.5;
       ctx.stroke();
     }
 
     // batang equalizer di tepi bawah
-    ctx.fillStyle = dark ? "rgba(20,217,144,.3)" : "rgba(20,217,144,.45)";
+    ctx.fillStyle = dark ? "rgba(94,234,212,.26)" : "rgba(15,118,110,.26)";
     for (let x = 4; x < width; x += 14) {
       const near = Math.exp(-(((x - mx) / 90) ** 2));
       const h = 6 + Math.abs(Math.sin(x * 0.07 + t * 3) * Math.sin(x * 0.013 - t * 1.7)) * (34 + boost * 2) + near * 46;

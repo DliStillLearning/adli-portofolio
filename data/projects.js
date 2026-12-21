@@ -6,7 +6,7 @@ window.portfolioProjects = [
       "Website pencatatan pelanggaran siswa dan pengelolaan data pendukung BK untuk kebutuhan administrasi sekolah.",
     tags: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3"],
     status: "Selesai",
-    image: "/assets/images/projects/bk-digital.png",
+    image: "/assets/images/projects/bk-digital.webp",
     featured: true
   },
   {
@@ -25,7 +25,7 @@ window.portfolioProjects = [
       "Game edukasi antikorupsi berbasis browser yang mengajak pemain menghadapi skenario, memilih tindakan, dan mempelajari konsekuensinya.",
     tags: ["HTML5", "CSS3", "JavaScript"],
     status: "Selesai",
-    image: "/assets/images/projects/silent-evidence.png",
+    image: "/assets/images/projects/silent-evidence.webp",
     featured: true
   },
   {
@@ -35,7 +35,7 @@ window.portfolioProjects = [
       "Game petualangan 2D tentang perjalanan Raka, dengan eksplorasi lingkungan, jurnal cerita, dan misteri keluarga yang terinspirasi budaya Nusantara.",
     tags: ["HTML5", "CSS3", "JavaScript"],
     status: "Selesai",
-    image: "/assets/images/projects/the-last-descent.png",
+    image: "/assets/images/projects/the-last-descent.webp",
     featured: true
   },
   {
@@ -45,7 +45,7 @@ window.portfolioProjects = [
       "Proyek Laravel untuk pengelolaan nilai rapor dengan autentikasi, pembatasan akses berdasarkan peran, dan relasi data akademik.",
     tags: ["Laravel", "PHP", "Blade"],
     status: "Selesai",
-    image: "/assets/images/projects/lsp-eraport.png",
+    image: "/assets/images/projects/lsp-eraport.webp",
     featured: true
   },
   {
@@ -55,7 +55,7 @@ window.portfolioProjects = [
       "Aplikasi informasi berbasis Flutter untuk menyajikan informasi mengenai kantor Google dalam satu antarmuka mobile.",
     tags: ["Flutter", "Dart"],
     status: "Selesai",
-    image: "/assets/images/projects/google-office.png",
+    image: "/assets/images/projects/google-office.webp",
     featured: true
   }
 ];

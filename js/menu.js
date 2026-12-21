@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const portrait = document.querySelector(".portrait");
   const flipper = portrait.querySelector(".flipper");
   const casual = portrait.querySelector(".casual");
-  const photos = [1, 2, 3].map(n => `/assets/images/santai-${n}.jpg`);
+  const photos = ["/assets/images/santai-2.jpg"];
   photos.forEach(src => { new Image().src = src; });   // muat lebih dulu
   let next = 0, angle = 0, flipped = false, timer = 0;
   let lastX = null, lastTime = 0, travel = 0, stroke = 0;
