@@ -882,7 +882,7 @@ document.addEventListener("DOMContentLoaded", () => {
       key: "github",
       selector: '.contact-link[data-contact="github"]',
       normalize: value => value,
-      description: "Repository & project code"
+      description: "Repositori dan kode proyek"
     },
     {
       key: "email",
