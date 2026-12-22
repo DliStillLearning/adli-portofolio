@@ -391,3 +391,11 @@ h3{font-size:1.25rem;font-weight:600}
 @media (max-width:1000px){.certificate-card{flex-basis:calc((100% - 32px) / 3)}}
 @media (max-width:700px){.certificate-card{flex-basis:calc((100% - 16px) / 2)}}
 @media (max-width:480px){.certificate-card{flex-basis:100%}}
+
+/* Menu dicermin: daftar muncul di kanan (searah tombol Menu), halaman mengecil ke kiri */
+.drawer{inset:0 0 0 auto;transform:translateX(30px)}
+.page{transform-origin:right center}
+.menu-open .page{transform:translateX(calc(-1 * min(46vw,520px))) scale(.72)}
+.wordmark{transition:opacity .25s}
+.menu-open:not(.menu-zoom) .wordmark{opacity:0;pointer-events:none}
+@media (max-width:900px){.menu-open .page{transform:translateX(-66vw) scale(.72)}}
