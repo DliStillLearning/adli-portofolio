@@ -61,9 +61,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const preview = y => page.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
 
-  button.addEventListener("click", () => (open ? closeMenu() : openMenu()));
+  // Tutup lewat tombol atau Escape: halaman membesar pelan seperti saat memilih menu.
+  const closeWithZoom = () => {
+    if (!open || root.classList.contains("menu-zoom")) return;
+    if (reduced) return closeMenu();
+    clearTimeout(zoomTimer);
+    page.scrollTo({ top: savedY, behavior: "instant" });
+    root.classList.add("menu-zoom");
+    zoomTimer = setTimeout(() => closeMenu(), 500);
+  };
+
+  button.addEventListener("click", () => (open ? closeWithZoom() : openMenu()));
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && open) { closeMenu(); button.focus(); }
+    if (e.key === "Escape" && open) { closeWithZoom(); button.focus(); }
   });
 
   links.forEach(link => {
