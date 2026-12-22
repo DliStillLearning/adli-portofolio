@@ -384,3 +384,10 @@ h3{font-size:1.25rem;font-weight:600}
 @media (prefers-reduced-motion:reduce){.char{animation:none}}
 .lost .button-primary{background:var(--green);border-color:var(--green);color:var(--ink)}
 .lost .button-primary:hover{background:#fff;border-color:#fff;color:var(--ink)}
+
+/* Sertifikat: baris terakhir yang tidak penuh berada di tengah (7 kartu jadi 4 + 3) */
+.certificate-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.certificate-card{flex:0 0 calc((100% - 48px) / 4);min-width:0}
+@media (max-width:1000px){.certificate-card{flex-basis:calc((100% - 32px) / 3)}}
+@media (max-width:700px){.certificate-card{flex-basis:calc((100% - 16px) / 2)}}
+@media (max-width:480px){.certificate-card{flex-basis:100%}}
